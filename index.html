@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang='en' class='no-js'>
+<head>
+  <meta charset='utf-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1'>
+  <meta name='description' content='An independent personal learning project using cautious, illustrative vegetation and elevation patterns around Abernethy Forest and Strathspey.'>
+  <meta name='theme-color' content='#f5f0e6'>
+  <title>The Highlands Before the View</title>
+  <link rel='preconnect' href='https://unpkg.com' crossorigin>
+  <link rel='stylesheet' href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css' crossorigin='anonymous'>
+  <link rel='stylesheet' href='styles.css'>
+</head>
+<body>
+  <a class='skip-link' href='#main-content'>Skip to main content</a>
+
+  <div class='page-shell'>
+    <header class='site-header'>
+      <a class='brand' href='#main-content' aria-label='The Highlands Before the View home'>
+        <span class='brand-mark' aria-hidden='true'></span>
+        <span>
+          <span class='brand-name'>The Highlands</span>
+          <span class='brand-subname'>Before the View</span>
+        </span>
+      </a>
+
+      <nav class='site-nav' aria-label='Primary navigation'>
+        <a href='#explore'>Explore</a>
+        <a href='#methodology'>Limits</a>
+        <a href='#sources'>Sources</a>
+      </nav>
+    </header>
+
+    <main id='main-content'>
+      <section class='hero' aria-labelledby='page-title'>
+        <div class='hero-copy'>
+          <p class='eyebrow'>Independent personal learning project &middot; Cairngorms, Scotland</p>
+          <h1 id='page-title'>The Highlands <span>Before the View</span></h1>
+          <p class='hero-lede'>A cautious visual notebook for asking how broad vegetation patterns around Abernethy Forest and Strathspey may have changed through the Holocene.</p>
+        </div>
+
+        <aside class='hero-aside' aria-label='Project framing'>
+          <p class='mini-heading'>A note on certainty</p>
+          <p>These are hand-drawn interpretive prompts, not a terrain-by-terrain reconstruction. They are designed to keep questions about pollen, elevation and scale visible.</p>
+          <p class='hero-caution'>Illustrative zones &middot; provisional dates &middot; modern terrain context</p>
+        </aside>
+      </section>
+
+      <section class='explorer' id='explore' aria-labelledby='explore-title'>
+        <div class='section-intro'>
+          <div>
+            <p class='section-index'>01 &mdash; Explore the lens</p>
+            <h2 id='explore-title'>A cautious map, not a reconstructed landscape</h2>
+          </div>
+          <p>Select a broad time lens. The map key, conceptual colour fields, interpretation note and relative-elevation sketch change together.</p>
+        </div>
+
+        <div class='workbench'>
+          <section class='map-column' aria-labelledby='map-title'>
+            <div class='map-toolbar'>
+              <div class='toolbar-top'>
+                <div>
+                  <p class='toolbar-kicker'>Present-day orientation</p>
+                  <h3 id='map-title'>Conceptual vegetation lens</h3>
+                </div>
+                <button class='quiet-button' id='reset-view' type='button' aria-controls='map'>Reset study view</button>
+              </div>
+
+              <fieldset class='base-map-controls'>
+                <legend>Map reference</legend>
+                <div class='base-map-options'>
+                  <div class='base-choice'>
+                    <input class='choice-input' type='radio' name='basemap' id='basemap-street' value='street' checked aria-describedby='basemap-note'>
+                    <label for='basemap-street'>
+                      <span class='base-choice-title'>Street map</span>
+                      <span class='base-choice-note'>Current roads and place names</span>
+                    </label>
+                  </div>
+                  <div class='base-choice'>
+                    <input class='choice-input' type='radio' name='basemap' id='basemap-terrain' value='terrain' aria-describedby='basemap-note'>
+                    <label for='basemap-terrain'>
+                      <span class='base-choice-title'>Modern terrain</span>
+                      <span class='base-choice-note'>OpenTopoMap &middot; current topography</span>
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <p class='base-map-note' id='basemap-note'>Street map selected. Roads, names and landforms are present-day orientation aids.</p>
+
+              <div class='map-action-row'>
+                <label class='zone-switch'>
+                  <input id='zones-toggle' type='checkbox' checked aria-describedby='zones-help'>
+                  <span>Show illustrative conceptual zones</span>
+                </label>
+                <p class='control-help' id='zones-help'>Irregular outlines are intentionally not data-derived boundaries.</p>
+              </div>
+            </div>
+
+            <figure class='map-figure'>
+              <div class='map-stage'>
+                <div id='map' tabindex='0' role='region' aria-label='Interactive map of the approximate Abernethy Forest and Strathspey study area' aria-describedby='map-caption map-keyboard-help'>
+                  <div class='map-context-chip' aria-hidden='true'>
+                    <span>Conceptual lens</span>
+                    <strong id='map-period-chip'>Early Holocene &middot; ~11,500 cal BP</strong>
+                  </div>
+                  <div class='map-loading'>Loading the interactive map&hellip;</div>
+                  <noscript>
+                    <div class='map-fallback'>JavaScript is needed for the interactive map. The evidence limits, source placeholders and initial interpretive profile remain available below.</div>
+                  </noscript>
+                </div>
+              </div>
+              <figcaption id='map-caption'>The colour fields are illustrative conceptual zones, not precise reconstructed polygons. <strong>Approximate pollen-core study marker:</strong> this point is only an orientation aid. Exact coordinates must be verified from the original dataset before publication.</figcaption>
+            </figure>
+
+            <p class='keyboard-help' id='map-keyboard-help'><span>Keyboard:</span> focus the map, then use arrow keys to pan and <kbd>+</kbd> or <kbd>&minus;</kbd> to zoom. Tab reaches zoom controls, the approximate marker and conceptual zone paths.</p>
+
+            <section class='map-legend' aria-labelledby='legend-title'>
+              <div class='legend-heading'>
+                <div>
+                  <p class='toolbar-kicker'>Changes with the selected lens</p>
+                  <h3 id='legend-title'>Conceptual zone key</h3>
+                </div>
+                <span class='legend-tag'>Illustrative only</span>
+              </div>
+              <ul class='legend-list' id='legend-list'>
+                <li>
+                  <span class='legend-swatch swatch-pine' aria-hidden='true'></span>
+                  <span><strong>Pine / birch woodland</strong><small>Small, tentative pockets in this conceptual lens.</small></span>
+                </li>
+                <li>
+                  <span class='legend-swatch swatch-open' aria-hidden='true'></span>
+                  <span><strong>Open scrub / grassland</strong><small>Broad visual emphasis in this hand-drawn lens.</small></span>
+                </li>
+                <li>
+                  <span class='legend-swatch swatch-peat' aria-hidden='true'></span>
+                  <span><strong>Peatland / wetland</strong><small>Wet contexts retained without locating individual bogs.</small></span>
+                </li>
+                <li>
+                  <span class='legend-swatch swatch-high' aria-hidden='true'></span>
+                  <span><strong>High-altitude open ground</strong><small>Exposed ground shown as a broad upland context.</small></span>
+                </li>
+              </ul>
+              <p class='legend-caution'>Colour fields are conceptual prompts, not inferred acreage or precise reconstructed polygons.</p>
+            </section>
+          </section>
+
+          <aside class='interpretation-panel' aria-label='Time controls and elevation interpretation'>
+            <section class='panel-card time-card' aria-labelledby='time-control-title'>
+              <p class='card-kicker'>Step 1</p>
+              <h3 id='time-control-title'>Choose a provisional time lens</h3>
+              <fieldset class='period-selector'>
+                <legend class='sr-only'>Choose one provisional time lens</legend>
+                <div class='period-options'>
+                  <div class='period-option'>
+                    <input class='choice-input' type='radio' name='period' id='period-early' value='early' checked>
+                    <label for='period-early'>
+                      <span class='period-option-title'>Early Holocene</span>
+                      <span class='period-option-date'>~11,500 cal BP</span>
+                      <span class='period-option-detail'>Post-glacial opening lens</span>
+                    </label>
+                  </div>
+                  <div class='period-option'>
+                    <input class='choice-input' type='radio' name='period' id='period-pine' value='pine'>
+                    <label for='period-pine'>
+                      <span class='period-option-title'>Pine expansion</span>
+                      <span class='period-option-date'>~7,000 cal BP</span>
+                      <span class='period-option-detail'>A wider woodland thought experiment</span>
+                    </label>
+                  </div>
+                  <div class='period-option'>
+                    <input class='choice-input' type='radio' name='period' id='period-late' value='late'>
+                    <label for='period-late'>
+                      <span class='period-option-title'>Late Holocene</span>
+                      <span class='period-option-date'>~4,000 cal BP</span>
+                      <span class='period-option-detail'>A mixed landscape-context lens</span>
+                    </label>
+                  </div>
+                </div>
+              </fieldset>
+            </section>
+
+            <section class='panel-card reading-card' aria-labelledby='current-period-title'>
+              <p class='card-kicker' id='current-period-date'>~11,500 cal BP</p>
+              <h3 id='current-period-title'>Early Holocene</h3>
+              <p id='period-note'>This deliberately broad post-glacial sketch gives open cover more visual weight and treats woodland as tentative. It is a question-led interpretation, not a mapped reconstruction.</p>
+              <p class='reading-caveat'><strong>Read it as:</strong> a broad comparison of possible contexts, never a claim about every mapped location.</p>
+            </section>
+
+            <section class='panel-card profile-card' aria-labelledby='elevation-profile-title'>
+              <div class='profile-heading'>
+                <div>
+                  <p class='card-kicker'>Schematic / inference</p>
+                  <h3 id='elevation-profile-title'>Relative elevation profile</h3>
+                </div>
+                <span class='profile-badge'>Not measured</span>
+              </div>
+              <p class='profile-context' id='profile-context'>Early Holocene lens. Broad relative bands help compare a possible pattern by elevation. They are not a measured transect.</p>
+
+              <div class='profile-graphic' id='profile-graphic'>
+                <svg viewBox='0 0 360 278' role='img' aria-labelledby='initial-profile-title initial-profile-desc'>
+                  <title id='initial-profile-title'>Early Holocene relative-elevation schematic</title>
+                  <desc id='initial-profile-desc'>A broad illustrative pattern from exposed upper terrain to wetter lower terrain. This is not an observed historical elevation measurement.</desc>
+                  <defs>
+                    <clipPath id='initial-mountain-clip'>
+                      <path d='M 38 244 C 65 203 94 167 128 123 C 157 83 170 34 180 22 C 191 48 210 96 243 135 C 274 171 296 210 322 244 Z'></path>
+                    </clipPath>
+                  </defs>
+                  <g clip-path='url(#initial-mountain-clip)'>
+                    <rect x='28' y='18' width='294' height='60' fill='#89966e'></rect>
+                    <rect x='28' y='78' width='294' height='54' fill='#c78d43'></rect>
+                    <rect x='28' y='132' width='294' height='55' fill='#c78d43'></rect>
+                    <rect x='28' y='187' width='294' height='57' fill='#6d4d53'></rect>
+                    <path d='M 32 78 H 328 M 32 132 H 328 M 32 187 H 328' fill='none' stroke='#fffdf8' stroke-opacity='.64' stroke-width='1.5'></path>
+                  </g>
+                  <path d='M 38 244 C 65 203 94 167 128 123 C 157 83 170 34 180 22 C 191 48 210 96 243 135 C 274 171 296 210 322 244 Z' fill='none' stroke='#334438' stroke-width='2'></path>
+                  <path d='M 28 244 H 332' fill='none' stroke='#334438' stroke-width='2'></path>
+                  <text x='29' y='265' fill='#59665c' font-family='system-ui, sans-serif' font-size='11'>lower terrain</text>
+                  <text x='228' y='26' fill='#59665c' font-family='system-ui, sans-serif' font-size='11'>more exposed</text>
+                </svg>
+              </div>
+
+              <ol class='profile-list' id='profile-list' aria-label='Illustrative bands from upper to lower terrain'>
+                <li><span class='profile-dot dot-high' aria-hidden='true'></span><span><strong>Upper / exposed terrain</strong><small>Open ground is the dominant visual pattern in this broad upper band.</small></span></li>
+                <li><span class='profile-dot dot-open' aria-hidden='true'></span><span><strong>Broad slopes</strong><small>Open scrub / grassland is shown more widely in this schematic.</small></span></li>
+                <li><span class='profile-dot dot-open' aria-hidden='true'></span><span><strong>Sheltered lower terrain</strong><small>A mostly open pattern is drawn, with only tentative woodland patches.</small></span></li>
+                <li><span class='profile-dot dot-peat' aria-hidden='true'></span><span><strong>Wet valley-floor settings</strong><small>Wetland / peatland is retained as a local low-lying context.</small></span></li>
+              </ol>
+              <p class='profile-disclaimer'>Broad relative elevation bands only. This schematic is an inference, not observed historical elevation measurements and not a fixed vegetation-limit model.</p>
+            </section>
+          </aside>
+        </div>
+
+        <p class='sr-only' id='map-status' role='status' aria-live='polite'></p>
+      </section>
+
+      <section class='limitations' id='methodology' aria-labelledby='methodology-title'>
+        <div class='limitations-intro'>
+          <div>
+            <p class='section-index'>02 &mdash; Methodology and evidence limits</p>
+            <h2 id='methodology-title'>What this page deliberately does not claim</h2>
+          </div>
+          <p>Use this as a transparent learning interface. It keeps uncertainty in the foreground rather than converting sparse evidence into false precision.</p>
+        </div>
+
+        <div class='limit-grid'>
+          <article class='limit-card'>
+            <span class='limit-number' aria-hidden='true'>01</span>
+            <h3>Pollen is a signal, not a photograph</h3>
+            <p>Pollen signals have source-area limits: transport, productivity and basin setting can change what a core records. A local pollen core does not map all regional vegetation.</p>
+          </article>
+          <article class='limit-card'>
+            <span class='limit-number' aria-hidden='true'>02</span>
+            <h3>Terrain is a modern reference</h3>
+            <p>The terrain layer is modern. It is a present-day topographic orientation aid, not evidence of a past elevation surface, past climate or past vegetation.</p>
+          </article>
+          <article class='limit-card'>
+            <span class='limit-number' aria-hidden='true'>03</span>
+            <h3>Zones and bands are illustrative</h3>
+            <p>No precise reconstructed polygons or altitudinal thresholds are claimed. The map edges and elevation bands are deliberately broad visual scaffolds for interpretation.</p>
+          </article>
+          <article class='limit-card'>
+            <span class='limit-number' aria-hidden='true'>04</span>
+            <h3>Chronology and position need checking</h3>
+            <p>All dates are provisional and subject to source validation. The marker is approximate; exact core coordinates must be verified from the original dataset before publication.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class='sources' id='sources' aria-labelledby='sources-title'>
+        <div class='sources-intro'>
+          <div>
+            <p class='section-index'>03 &mdash; Sources to verify</p>
+            <h2 id='sources-title'>Source identities, not completed citations</h2>
+          </div>
+          <p>These are named source identities and working leads. No unverified direct links or coordinates are supplied in this artifact; replace each placeholder only after checking the original material.</p>
+        </div>
+
+        <ol class='source-list'>
+          <li class='source-item'>
+            <span class='source-number' aria-hidden='true'>01</span>
+            <div>
+              <h3>Original Abernethy Forest / Strathspey pollen-core dataset</h3>
+              <p>The primary sequence needed to confirm the core name, authors, chronology, counts, archive record and exact location.</p>
+              <p class='source-placeholder'>Verified citation and URL: [insert after source validation]</p>
+            </div>
+          </li>
+          <li class='source-item'>
+            <span class='source-number' aria-hidden='true'>02</span>
+            <div>
+              <h3>European Pollen Database</h3>
+              <p>A potential archive to check for record metadata and comparable regional sequences. Do not assume the selected core is present without matching it.</p>
+              <p class='source-placeholder'>Verified record URL and accession: [insert after source validation]</p>
+            </div>
+          </li>
+          <li class='source-item'>
+            <span class='source-number' aria-hidden='true'>03</span>
+            <div>
+              <h3>NatureScot and Cairngorms habitat context</h3>
+              <p>Modern woodland, peatland and conservation context can help frame questions, but it is not direct evidence for past cover.</p>
+              <p class='source-placeholder'>Verified publication title and URL: [insert after source validation]</p>
+            </div>
+          </li>
+          <li class='source-item'>
+            <span class='source-number' aria-hidden='true'>04</span>
+            <div>
+              <h3>OpenStreetMap contributors and OpenTopoMap</h3>
+              <p>Current cartographic and topographic context only. These services do not provide the historical vegetation interpretation shown here.</p>
+              <p class='source-placeholder'>Verified attribution details and URL: [insert after source validation]</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class='site-footer'>
+      <p>Made as an independent personal learning project. It is not an official reconstruction, dataset release or publication-ready map.</p>
+      <a href='#main-content'>Back to top</a>
+    </footer>
+  </div>
+
+  <script defer src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js' crossorigin='anonymous'></script>
+  <script defer src='app.js'></script>
+</body>
+</html>
